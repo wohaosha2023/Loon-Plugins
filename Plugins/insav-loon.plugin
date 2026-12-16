@@ -1,0 +1,9 @@
+#!name=InsAV Web (Loon compatibility)
+#!desc=Remote script adaptation; Loon device testing pending.
+#!author=Original script: ddgksf2013; compatibility adapter: ChatGPT
+
+[Script]
+http-request ^https:\/\/ins\.av\/ script-path=https://raw.githubusercontent.com/wohaosha2023/Loon-Plugins/main/Scripts/insav-loon.js,requires-body=false,timeout=15,tag=InsAV-Web,enable=true
+
+[MITM]
+hostname = ins.av
