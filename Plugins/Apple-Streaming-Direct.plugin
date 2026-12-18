@@ -1,0 +1,13 @@
+#!name = Apple Streaming Direct
+#!desc = v1.1.0 | Apple Streaming Accelerator 的直连开关；启用后将 Apple TV / Fitness+ 指定媒体域名设为 DIRECT，关闭后恢复原有规则；需要 Loon 3.5.4+。
+#!author = wohaosha2023
+#!homepage = https://github.com/wohaosha2023/Loon-Plugins/blob/main/Apple-Streaming-Accelerator.md
+#!date = 2026-12-18
+#!tag = Apple,网络优化
+
+[Rule]
+# Apple TV 点播 CDN（包括匹配该域名模式的回放）
+DOMAIN-WILDCARD,vod-*.tv.apple.com,DIRECT
+# Fitness+ HLS 媒体分发（可能与其他 Apple 媒体共用）
+DOMAIN,hls.itunes.apple.com,DIRECT
+DOMAIN,hls-svod.itunes.apple.com,DIRECT

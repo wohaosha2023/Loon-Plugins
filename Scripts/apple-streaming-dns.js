@@ -1,9 +1,9 @@
-// Apple Streaming Accelerator v1.0.0
+// Apple Streaming Accelerator v1.1.0
 // Diagnostic-only: no network uploads, no Host Map mutations.
 // Requires Loon Build >= 988; plugin Host Map requires Loon 3.5.4+.
 (function () {
   "use strict";
-  var domains = ["vod-ap1-aoc.tv.apple.com","vod-ap-aoc.tv.apple.com","vod-ap1-svod.tv.apple.com","vod-ap1-amt.tv.apple.com"];
+  var domains = ["vod-ap1-aoc.tv.apple.com","vod-ap-aoc.tv.apple.com","vod-ap1-svod.tv.apple.com","vod-ap1-amt.tv.apple.com","hls.itunes.apple.com","hls-svod.itunes.apple.com"];
   var servers = ["1.1.1.1","8.8.8.8","223.5.5.5","system"];
   var trigger = typeof $argument === "string" ? $argument : "manual";
   var done = false;
