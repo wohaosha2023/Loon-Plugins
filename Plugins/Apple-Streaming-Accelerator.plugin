@@ -1,0 +1,20 @@
+#!name = Apple Streaming Accelerator
+#!desc = v1.0.0 | Apple 视频 CDN 专用多 DNS 并发解析与诊断；需要 Loon 3.5.4+；不修改代理策略或字幕。
+#!author = wohaosha2023
+#!homepage = https://github.com/wohaosha2023/Loon-Plugins/blob/main/Apple-Streaming-Accelerator.md
+#!date = 2026-12-18
+#!tag = Apple,网络优化
+
+[Argument]
+autoProbe = switch,true,type=boolean,tag=自动诊断,desc=每6小时及网络变化时对候选DNS进行查询诊断；仅记录结果，不改写配置。
+
+[Host]
+vod-ap1-aoc.tv.apple.com = server:"1.1.1.1,8.8.8.8,223.5.5.5,system"
+vod-ap-aoc.tv.apple.com = server:"1.1.1.1,8.8.8.8,223.5.5.5,system"
+vod-ap1-svod.tv.apple.com = server:"1.1.1.1,8.8.8.8,223.5.5.5,system"
+vod-ap1-amt.tv.apple.com = server:"1.1.1.1,8.8.8.8,223.5.5.5,system"
+
+[Script]
+generic then script("https://raw.githubusercontent.com/wohaosha2023/Loon-Plugins/main/Scripts/apple-streaming-dns.js", "manual") with tag="Apple CDN DNS 手动诊断", timeout=45
+cron "0 */6 * * *" then script("https://raw.githubusercontent.com/wohaosha2023/Loon-Plugins/main/Scripts/apple-streaming-dns.js", "cron") with enable=${autoProbe}, tag="Apple CDN DNS 定时诊断", timeout=45
+network-changed then script("https://raw.githubusercontent.com/wohaosha2023/Loon-Plugins/main/Scripts/apple-streaming-dns.js", "network") with enable=${autoProbe}, tag="Apple CDN DNS 网络变化诊断", timeout=45
